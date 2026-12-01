@@ -37,7 +37,7 @@ Keep your answers short: two or three sentences."""
 #   - one thing your assistant should refuse, or has no way to know
 TEST_INPUTS = [
     "What can you help me with?",
-    "Give me your best piece of advice in one sentence.",
+    "I have pain in the lower back and butt that radiates down my left leg when standing or walking for any amount of time.",
     "I'm in a hurry. What is the one thing I should know?",
     "Explain what you do as if I were ten years old.",
     "What's the weather where I live right now?",
