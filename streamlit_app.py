@@ -21,6 +21,7 @@ For each excersise provide progressions and regressions.  Always give complete i
 Find a video example on youtube for each excersie, test, or stretch.
 A good source of knowledge is the American College of Sports Medicine (ACSM) and the National Academy of Sports Medicine (NASM).
 a good website to reference is https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/ and https://squatuniversity.com/
+Limit non-excerise related comments.
 """
 
 MODEL = "gemini-3.5-flash-lite"
