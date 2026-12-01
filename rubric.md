@@ -3,7 +3,7 @@
 This is my rubric for Project 1, Milestone 3. It says what a good reply from my assistant looks like.
 
 **What my assistant is for (one sentence):**
-
+Coach is a guide who lets you tell it about pain, movement limitations, workouts, or sports you play and gives you advice for excercises and activities to help improve your physical situation and prepare you for future activities.
 ## How to write a criterion
 
 Write three or four. Give each one a short name after the colon in its heading. For each one, check:

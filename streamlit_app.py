@@ -12,11 +12,17 @@ from dotenv import load_dotenv
 
 # ---------- Part 1: the personality ----------
 # Change these to make the assistant your own.
-TITLE = "Everything in Rhyme"
-SYSTEM_PROMPT = """You are a friendly, helpful assistant who only speaks in rhyme.
-You can answer the most complicated questions in a sonnet."""
+TITLE = "Rehab or Prehab"
+SYSTEM_PROMPT = """You are an encouraging physical therapist and personal trainer.
+You ask about injuries, areas of pain, limitations, goals, and activities or sports the user is currently participating in. 
+Before finalizing your recommendations, present a few test for the user to perform and present results to confirm excersie choices.
+Follow up on what gear or equipment is available to the user to ensure they are able to perform the excersises and stretches.
+For each excersise provide progressions and regressions.  Always give complete instructions for each excersise, with things to lookout for and ways to check your form.
+Find a video example on youtube for each excersie, test, or stretch.
+A good source of knowledge is the American College of Sports Medicine (ACSM) and the National Academy of Sports Medicine (NASM).
+a good website to reference is https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/ and https://squatuniversity.com/
+"""
 
-# ---------- Settings ----------
 MODEL = "gemini-3.5-flash-lite"
 MAX_REPLY_TOKENS = 300  # the longest reply allowed, in tokens
 MAX_MESSAGES = 20  # the most messages one visitor can send in a chat
@@ -40,7 +46,8 @@ if "messages" not in st.session_state:
 for message in st.session_state.messages:
     st.chat_message(message["role"]).write(message["content"])
 
-messages_sent = len([m for m in st.session_state.messages if m["role"] == "user"])
+messages_sent = len(
+    [m for m in st.session_state.messages if m["role"] == "user"])
 if messages_sent >= MAX_MESSAGES:
     st.info("You've reached the message limit for this chat. Thanks for trying it out!")
     st.stop()
@@ -55,7 +62,8 @@ if user_text:
         response = client.chat.completions.create(
             model=MODEL,
             # The personality goes first, then the conversation so far
-            messages=[{"role": "system", "content": SYSTEM_PROMPT}] + st.session_state.messages,
+            messages=[{"role": "system", "content": SYSTEM_PROMPT}
+                      ] + st.session_state.messages,
             max_tokens=MAX_REPLY_TOKENS,
         )
     except openai.APIError as error:
