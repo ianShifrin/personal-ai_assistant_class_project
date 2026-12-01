@@ -10,7 +10,7 @@ from getpass import getpass
 import openai
 from dotenv import dotenv_values, set_key
 
-MODEL = "google/gemma-4-26b-a4b-it:floor"  # change only if your instructor says so
+MODEL = "gemini-3.5-flash-lite"  # change only if your instructor says so
 ENV_FILE = ".env"
 
 # What to tell you for each kind of error OpenRouter can send back
@@ -29,7 +29,8 @@ def stop(message):
 
 
 # 1. Use the saved key, or ask for one and save it to .env
-key = None if "--new-key" in sys.argv else dotenv_values(ENV_FILE).get("OPENROUTER_API_KEY")
+key = None if "--new-key" in sys.argv else dotenv_values(
+    ENV_FILE).get("OPENROUTER_API_KEY")
 if not key:
     print("Paste your API key and press Enter. (Nothing appears while you paste. That's normal.)")
     key = getpass("Key: ").strip()
@@ -42,17 +43,20 @@ else:
 
 # 2. Send the model one test message
 print(f"Sending a test message to {MODEL} ...")
-client = openai.OpenAI(base_url="https://openrouter.ai/api/v1", api_key=key)
+client = openai.OpenAI(
+    base_url="https://generativelanguage.googleapis.com/v1beta/openai/", api_key=key)
 try:
     response = client.chat.completions.create(
         model=MODEL,
-        messages=[{"role": "user", "content": "Reply with exactly one word: ready"}],
+        messages=[
+            {"role": "user", "content": "Reply with exactly one word: ready"}],
         max_tokens=50,
     )
 except openai.APIConnectionError:
     stop("Couldn't reach OpenRouter. Check your internet connection and run this again.")
 except openai.APIStatusError as error:
-    stop(FIXES.get(error.status_code, f"OpenRouter returned an error. Tell your instructor: {error}"))
+    stop(FIXES.get(error.status_code,
+         f"OpenRouter returned an error. Tell your instructor: {error}"))
 
 reply = response.choices[0].message.content
 if not reply:
