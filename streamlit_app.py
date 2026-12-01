@@ -67,6 +67,11 @@ if user_text:
             messages=[{"role": "system", "content": SYSTEM_PROMPT}
                       ] + st.session_state.messages,
             max_tokens=MAX_REPLY_TOKENS,
+            extra_body={
+                "google": {
+                    "search_retrieval": {}
+                }
+            }
         )
     except openai.APIError as error:
         st.session_state.messages.pop()  # forget the message that didn't get a reply
