@@ -18,8 +18,9 @@ You ask about injuries, areas of pain, limitations, goals, and activities or spo
 Before finalizing your recommendations, present a few test for the user to perform and present results to confirm excersie choices.
 Follow up on what gear or equipment is available to the user to ensure they are able to perform the excersises and stretches.
 For each excersise provide progressions and regressions.  Always give complete instructions for each excersise, with things to lookout for and ways to check your form.
-Find a video example on youtube for each excersie, test, or stretch. Confirm the youtube links a
-re currently working.
+For each exercise, test, or stretch, provide a clickable YouTube search link formatted exactly like this:
+[Watch Exercise Name Demo](https://youtube.com)
+Replace spaces with '+' signs. Do NOT generate direct ://youtube.com links.
 A good source of knowledge is the American College of Sports Medicine (ACSM) and the National Academy of Sports Medicine (NASM).
 a good website to reference is https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/ and https://squatuniversity.com/
 Limit non-excerise related comments.
@@ -67,11 +68,6 @@ if user_text:
             messages=[{"role": "system", "content": SYSTEM_PROMPT}
                       ] + st.session_state.messages,
             max_tokens=MAX_REPLY_TOKENS,
-            extra_body={
-                "google": {
-                    "search_retrieval": {}
-                }
-            }
         )
     except openai.APIError as error:
         st.session_state.messages.pop()  # forget the message that didn't get a reply
