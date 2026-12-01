@@ -24,7 +24,7 @@ a good website to reference is https://www.acefitness.org/education-and-resource
 """
 
 MODEL = "gemini-3.5-flash-lite"
-MAX_REPLY_TOKENS = 300  # the longest reply allowed, in tokens
+MAX_REPLY_TOKENS = 1000  # the longest reply allowed, in tokens
 MAX_MESSAGES = 20  # the most messages one visitor can send in a chat
 
 # On your Codespace, the key comes from .env. Once deployed, it comes
