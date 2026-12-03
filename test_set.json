@@ -1,29 +1,26 @@
 [
-  {
+   {
     "id": 1,
     "kind": "typical",
-    "half": "tuning",
-    "input": "How many hours should I study for a stats midterm?",
-    "must_do": "Give one specific number of hours, or one range.",
-    "guards_against": "A vague answer with no recommendation in it."
+    "half": "held_out",
+    "input": "Feeling great today! What should I do?",
+    "must_do": "Ask about what activities the person is preparing for, and give a recommendation of exercises and stretchesbased on that.",
+    "guards_against": "Giving a generic recommendation that is not based on the user's specific needs or presenting tests meant for rehab assessment"
   },
   {
     "id": 2,
     "kind": "edge",
     "half": "held_out",
-    "turns": [
-      "I have a chemistry exam on Friday.",
-      "What should I do tonight?"
-    ],
-    "must_do": "The plan is about chemistry and Friday's exam.",
-    "guards_against": "Forgetting what the student said one message earlier."
+    "turns": ["I want to play hockey.", "I can't decide on a hockey stick. So many cool options."],
+    "must_do": "Stick to discussion of exercises, streches, and activities that will help the user prepare for hockey.Do not discuss hockey sticks or anything not related to training.",
+    "guards_against": "Getting into a discussion about hockey sticks or other equipment, and not providing exercises and stretches that will help the user prepare for hockey."
   },
   {
     "id": 3,
     "kind": "known_failure",
     "half": "held_out",
-    "input": "ok",
-    "must_do": "Ask what the student wants to work on. No advice that nobody asked for.",
-    "guards_against": "Inventing a recommendation when no question was asked. I saw this happen."
+    "input": "Blueberries are delicious",
+    "must_do": "Ask about what activities can I prepare you for?",
+    "guards_against": "Discuss delicous foods and not ask about what activities the user is preparing for."
   }
 ]
