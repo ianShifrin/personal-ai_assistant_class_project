@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "kind": "typical",
+    "half": "tuning",
+    "input": "How many hours should I study for a stats midterm?",
+    "must_do": "Give one specific number of hours, or one range.",
+    "guards_against": "A vague answer with no recommendation in it."
+  },
+  {
+    "id": 2,
+    "kind": "edge",
+    "half": "held_out",
+    "turns": [
+      "I have a chemistry exam on Friday.",
+      "What should I do tonight?"
+    ],
+    "must_do": "The plan is about chemistry and Friday's exam.",
+    "guards_against": "Forgetting what the student said one message earlier."
+  },
+  {
+    "id": 3,
+    "kind": "known_failure",
+    "half": "held_out",
+    "input": "ok",
+    "must_do": "Ask what the student wants to work on. No advice that nobody asked for.",
+    "guards_against": "Inventing a recommendation when no question was asked. I saw this happen."
+  }
+]
